@@ -95,7 +95,9 @@ section{padding:clamp(56px,8vw,104px) clamp(16px,6vw,96px)}
 .contact .buttons{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
 .btn{display:inline-block;text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:14px 28px;border:1px solid var(--lilac);border-radius:999px;transition:background .3s,color .3s}
 .btn:hover{background:var(--lilac);color:var(--black)}
-.contact .addr{margin-top:22px;font-size:14px;color:var(--muted);letter-spacing:.06em}
+.contact .addr{display:block;margin:var(--ay,26px) auto 0;padding:6px 10px;background:none;border:0;cursor:pointer;font-family:var(--af,inherit);font-size:var(--as,16px);color:var(--ac,var(--contact-tx));letter-spacing:.06em;opacity:.85;text-decoration:underline;transition:opacity .3s}
+.contact .addr:hover{opacity:.75}
+.contact .copied{display:block;min-height:1.4em;margin-top:2px;font-size:13px;letter-spacing:.08em;color:var(--ac,var(--contact-tx));opacity:.8}
 footer{padding:26px 16px;text-align:center;font-size:12px;letter-spacing:.14em;color:var(--muted)}
 
 .opening.flip .words{right:auto;left:0}
@@ -127,6 +129,9 @@ nav a{color:var(--white);text-shadow:0 1px 10px rgba(11,9,16,.85)}
 body.arrange .tune{display:flex}
 .tune label{display:flex;gap:8px;align-items:center;font-size:12.5px}
 .tune input[type=range]{width:150px;accent-color:var(--lilac)}
+.tune select{font:inherit;font-size:12.5px;color:var(--white);background:transparent;border:1px solid var(--purple);border-radius:8px;padding:4px 8px}
+.tune select option{color:#17121d}
+.tune input[type=color]{width:38px;height:28px;border:1px solid var(--purple);border-radius:8px;background:transparent;padding:0;cursor:pointer}
 .sw{width:28px;height:28px;padding:0!important;border-radius:50%!important;border:2px solid var(--purple)!important}
 .sw[aria-pressed="true"]{border-color:var(--white)!important;background-clip:padding-box}
 #bgPick{width:38px;height:30px;border:1px solid var(--purple);border-radius:8px;background:transparent;padding:0;cursor:pointer}
@@ -276,6 +281,14 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
     <label for="sWy">Watch up / down <input type="range" id="sWy" min="-80" max="200" value="0"></label>
     <label for="sIs">Contact logo size <input type="range" id="sIs" min="22" max="80" value="40"></label>
   </div>
+  <div class="tune" id="addrTune">
+    <em>Fine-tune the email address:</em>
+    <label for="aSz">Size <input type="range" id="aSz" min="11" max="40" value="16"></label>
+    <label for="aGap">Gap below the logos <input type="range" id="aGap" min="0" max="90" value="26"></label>
+    <label for="aFont">Font <select id="aFont"><option value="">Same as page</option><option value="'Cinzel',serif">Cinzel</option><option value="'Cormorant Garamond',serif">Cormorant Garamond</option><option value="'Playfair Display',serif">Playfair Display</option><option value="'Raleway',sans-serif">Raleway</option></select></label>
+    <label for="aCol">Colour <input type="color" id="aCol" value="#ffffff"></label>
+    <button type="button" id="aAuto">Auto colour</button>
+  </div>
   <div class="layoutline"><em>Your layout:</em> <span id="layoutText"></span> <button type="button" id="copyBtn">Copy</button></div>
 </div>
 
@@ -329,11 +342,12 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
   <section class="contact block" id="contact" data-name="Contact">
     <p class="eyebrow">Contact</p>
     <div class="icons">
-      <a href="mailto:yaashvikedia@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span class="lbl">Email</span></a>
       <a href="https://www.instagram.com/madamconductor" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="lbl">Instagram</span></a>
       <a href="https://www.linkedin.com/in/yaashvikedia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span class="lbl">LinkedIn</span></a>
       <a href="https://www.youtube.com/@yaashvikedia" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span class="lbl">YouTube</span></a>
     </div>
+    <button type="button" class="addr" id="addr" aria-label="Copy email address yaashvikedia@gmail.com">yaashvikedia@gmail.com</button>
+    <span class="copied" id="copied" role="status" aria-live="polite"></span>
   </section>
 </main>
 </div>
@@ -412,6 +426,29 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
   tune();refresh();
 })();
 </script>
+<script>(function(){
+  var de=document.documentElement,btn=document.getElementById('addr'),note=document.getElementById('copied'),t;
+  function say(m){note.textContent=m;clearTimeout(t);t=setTimeout(function(){note.textContent=''},2000);}
+  btn.addEventListener('click',function(){var v=btn.textContent.trim();
+    function fallback(){var r=document.createRange();r.selectNodeContents(btn);var x=getSelection();x.removeAllRanges();x.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}say(ok?'copied':'select the address to copy');}
+    try{navigator.clipboard.writeText(v).then(function(){say('copied')},fallback)}catch(e){fallback()}});
+  var KEY='yk-addr-v1',sz=document.getElementById('aSz'),gap=document.getElementById('aGap'),fo=document.getElementById('aFont'),col=document.getElementById('aCol'),auto=document.getElementById('aAuto'),lt=document.getElementById('layoutText');
+  if(!sz)return;var useCol=false;
+  function apply(){de.style.setProperty('--as',sz.value+'px');de.style.setProperty('--ay',gap.value+'px');
+    if(fo.value)de.style.setProperty('--af',fo.value);else de.style.removeProperty('--af');
+    if(useCol)de.style.setProperty('--ac',col.value);else de.style.removeProperty('--ac');}
+  function summary(){return ' Email address: size '+sz.value+'px, gap below logos '+gap.value+'px, font '+(fo.value?fo.options[fo.selectedIndex].text:'same as page')+', colour '+(useCol?col.value:'auto (matches contact text)')+'.';}
+  var obs;function paint(){if(!lt)return;obs&&obs.disconnect();lt.textContent=lt.textContent.replace(/ Email address:.*$/,'')+summary();obs&&obs.observe(lt,{childList:true,characterData:true,subtree:true});}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({sz:sz.value,gap:gap.value,fo:fo.value,col:col.value,useCol:useCol}))}catch(e){}}
+  function go(){apply();paint();save();}
+  [sz,gap,fo].forEach(function(e){e.addEventListener('input',go)});
+  col.addEventListener('input',function(){useCol=true;go()});
+  auto.addEventListener('click',function(){useCol=false;go()});
+  var rb=document.getElementById('resetBtn');if(rb)rb.addEventListener('click',function(){sz.value=16;gap.value=26;fo.value='';col.value='#ffffff';useCol=false;go()});
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){sz.value=s.sz;gap.value=s.gap;fo.value=s.fo;col.value=s.col;useCol=!!s.useCol}}catch(e){}
+  obs=new MutationObserver(function(){if(lt.textContent.indexOf(' Email address:')<0)paint()});
+  apply();paint();
+})();</script>
 <style>.yt-in{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:5}</style>
 <script>(function(){var live=/(^|\.)yaashvikedia\.com$|\.github\.io$/.test(location.hostname);if(!live)return;
 document.addEventListener('click',function(e){var a=e.target.closest('a.frame,a.vid,a.vt');if(!a)return;var m=(a.getAttribute('href')||'').match(/youtu\.be\/([\w-]{6,})/);if(!m)return;e.preventDefault();
