@@ -227,6 +227,13 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 .pcard > *:not(.ctl){width:100%!important;max-width:var(--pw,540px)!important;min-width:0!important;margin-left:0!important;margin-right:0!important}
 .pcard iframe,.pcard .twitter-tweet{margin-top:0!important;margin-bottom:0!important}
 .plabel{margin:0 0 var(--lg,16px)!important;font-family:var(--lf,inherit);font-weight:500;font-size:var(--ls,13px);letter-spacing:.22em;text-transform:uppercase;text-align:var(--la,left);color:var(--lc,var(--section-tx,inherit));line-height:1.4;min-height:1.4em}
+.pbox{position:relative;overflow:hidden}
+.pcard.text .pbox{box-shadow:0 var(--msh,14px) calc(var(--msh,14px)*2.4) rgba(11,9,16,.35)}
+.mag{box-shadow:none!important}
+.press.eq .pbox{aspect-ratio:100/var(--ph,141.4)}
+.press.eq .mag{height:100%}
+.press.eq .mag img{height:100%;object-fit:cover;object-position:top}
+.press.eq .pcard.embed .pbox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--fd,48px);background:linear-gradient(rgba(0,0,0,0),var(--section-bg,#efe9f5));pointer-events:none}
 @media (max-width:1180px){.press{grid-template-columns:1fr;max-width:560px}}
 @keyframes settle{from{transform:scale(1.05)}to{transform:scale(1)}}
 @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
@@ -318,6 +325,9 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
     <label for="pP">Card padding <input type="range" id="pP" min="0" max="40" value="0"></label>
     <label for="pR">Card corners <input type="range" id="pR" min="0" max="30" value="0"></label>
     <label for="pA">Line up cards <select id="pA"><option value="start">Top</option><option value="center">Middle</option><option value="stretch">Same height</option></select></label>
+    <label for="pEq">Make cards equal height <select id="pEq"><option value="1">Yes (trim the posts)</option><option value="0">No (natural heights)</option></select></label>
+    <label for="pH2">Card height <input type="range" id="pH2" min="110" max="200" value="141"></label>
+    <label for="pFd">Fade at the bottom of the posts <input type="range" id="pFd" min="0" max="140" value="48"></label>
     <label for="pMs">Magazine page shadow <input type="range" id="pMs" min="0" max="30" value="14"></label>
     <label for="pRb">&ldquo;Read the article&rdquo; button <select id="pRb"><option value="1">Show</option><option value="0">Hide</option></select></label>
     <label for="lS">Heading size <input type="range" id="lS" min="10" max="28" value="13"></label>
@@ -359,26 +369,26 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
   <section class="article block" data-name="Article">
     <div class="inner">
       <p class="eyebrow">In the press</p>
-      <div class="press" id="press">
+      <div class="press eq" id="press">
         <article class="pcard text" data-name="Asian Voice">
           <h3 class="plabel">Asian Voice UK Magazine</h3>
-          <a class="mag" href="https://editions.abplgroup.com/books/Diwali-Magazine-2026/#p=58" target="_blank" rel="noopener" aria-label="Read the article in The Asian Voice Diwali Magazine 2026, page 58">
+          <div class="pbox"><a class="mag" href="https://editions.abplgroup.com/books/Diwali-Magazine-2026/#p=58" target="_blank" rel="noopener" aria-label="Read the article in The Asian Voice Diwali Magazine 2026, page 58">
             <img src="https://editions.abplgroup.com/books/Diwali-Magazine-2026/files/large/db7fc141d41825dd7205f6136a075157.webp" alt="Page 58 of The Asian Voice Diwali Magazine 2026: Finding her rhythm on the conductor&rsquo;s podium" loading="lazy" width="1980" height="2800">
             <span class="read">Read the article</span>
-          </a>
+          </a></div>
 </article>
         <div class="pcard embed" data-name="Times Now">
           <h3 class="plabel">Times Now on Instagram</h3>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgfkDL7FPJG/" data-instgrm-version="14" style="margin:0 auto;max-width:540px;min-width:280px;width:100%">
+          <div class="pbox"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgfkDL7FPJG/" data-instgrm-version="14" style="margin:0 auto;max-width:540px;min-width:280px;width:100%">
             <a href="https://www.instagram.com/p/DgfkDL7FPJG/" target="_blank" rel="noopener">Times Now on Instagram</a>
-          </blockquote>
+          </blockquote></div>
         </div>
         <div class="pcard embed" data-name="CSR Journal">
           <h3 class="plabel">The CSR Journal on X</h3>
-          <blockquote class="twitter-tweet" data-dnt="true">
+          <div class="pbox"><blockquote class="twitter-tweet" data-dnt="true">
             <p lang="en" dir="ltr">Indian musician Yaashvi Kedia has made her mark on the international stage by leading an orchestra of 80 musicians in Caracas, Venezuela.</p>
             &mdash; The CSR Journal (@thecsrjournal) <a href="https://twitter.com/thecsrjournal/status/2128731209404698702" target="_blank" rel="noopener">4 December 2026</a>
-          </blockquote>
+          </blockquote></div>
         </div>
       </div>
     </div>
@@ -511,12 +521,12 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 document.addEventListener('click',function(e){var a=e.target.closest('a.frame,a.vid,a.vt');if(!a)return;var m=(a.getAttribute('href')||'').match(/youtu\.be\/([\w-]{6,})/);if(!m)return;e.preventDefault();
 if(getComputedStyle(a).position==='static')a.style.position='relative';var f=document.createElement('iframe');f.className='yt-in';f.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.getAttribute('aria-label')||'Video';f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');a.appendChild(f);a.removeAttribute('href');a.style.cursor='default';},false);})();</script>
 <script>(function(){
-  var KEY='yk-home-press-v3',wrap=document.getElementById('press'),de=document.documentElement;
-  var ids=['pGap','pW','pB','pP','pR','pA','pMs','pRb','lS','lG','lF','lA','lC'],vars=['--pg','--pw','--pb','--pp','--pr','--pa','--msh','--mro','--ls','--lg','--lf','--la','--lc'],unit=['px','px','px','px','px','','px','','px','px','','',''],DEF=['32','540','0','0','0','start','14','1','13','16','inherit','left','#17121d'];var touchedC=false;
+  var KEY='yk-home-press-v4',wrap=document.getElementById('press'),de=document.documentElement;
+  var ids=['pGap','pW','pB','pP','pR','pA','pMs','pRb','lS','lG','lF','lA','lC','pEq','pH2','pFd'],vars=['--pg','--pw','--pb','--pp','--pr','--pa','--msh','--mro','--ls','--lg','--lf','--la','--lc','','--ph','--fd'],unit=['px','px','px','px','px','','px','','px','px','','','','','','px'],DEF=['32','540','0','0','0','start','14','1','13','16','inherit','left','#17121d','1','141','48'];var touchedC=false;
   var start=cards().map(nm);
   function cards(){return Array.prototype.slice.call(wrap.children);}
   function nm(e){return e.getAttribute('data-name');}
-  function apply(){ids.forEach(function(id,i){var v=document.getElementById(id).value;if(id==='lC'&&!touchedC)return;de.style.setProperty(vars[i],v+unit[i]);});}
+  function apply(){ids.forEach(function(id,i){var v=document.getElementById(id).value;if(id==='lC'&&!touchedC)return;if(!vars[i])return;de.style.setProperty(vars[i],v+unit[i]);});wrap.classList.toggle('eq',document.getElementById('pEq').value==='1');}
   function save(){try{localStorage.setItem(KEY,JSON.stringify({order:cards().map(nm),v:ids.map(function(id){return document.getElementById(id).value}),c:touchedC}));}catch(e){}}
   function setOrder(o){o.forEach(function(n){cards().forEach(function(c){if(nm(c)===n)wrap.appendChild(c);});});mark();}
   function mark(){var l=cards();l.forEach(function(c,i){var k=c.querySelector(':scope > .ctl');if(k){k.querySelector('.up').disabled=i===0;k.querySelector('.dn').disabled=i===l.length-1;}});}
