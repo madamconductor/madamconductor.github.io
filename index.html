@@ -223,6 +223,10 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 .mag .read{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#fff;background:rgba(11,9,16,.72);border:1px solid #fff;border-radius:999px;padding:.9em 1.6em;opacity:var(--mro,1)}
 .pcard.text .ph{margin-top:22px}
 .pcard.text.noh .ph,.pcard.text.noq .pull{display:none}
+.pcard,.pcard.text,.pcard.embed{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.pcard > *:not(.ctl){width:100%!important;max-width:var(--pw,540px)!important;min-width:0!important;margin-left:0!important;margin-right:0!important}
+.pcard iframe,.pcard .twitter-tweet{margin-top:0!important;margin-bottom:0!important}
+.plabel{margin:0 0 var(--lg,16px)!important;font-family:var(--lf,inherit);font-weight:500;font-size:var(--ls,13px);letter-spacing:.22em;text-transform:uppercase;text-align:var(--la,left);color:var(--lc,var(--section-tx,inherit));line-height:1.4;min-height:1.4em}
 @media (max-width:1180px){.press{grid-template-columns:1fr;max-width:560px}}
 @keyframes settle{from{transform:scale(1.05)}to{transform:scale(1)}}
 @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
@@ -310,16 +314,17 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
     <em>Fine-tune the press cards (use the arrows on each card to reorder):</em>
     <label for="pGap">Space between cards <input type="range" id="pGap" min="0" max="90" value="32"></label>
     <label for="pW">Embed width <input type="range" id="pW" min="260" max="540" value="540"></label>
-    <label for="pTs">Article text size <input type="range" id="pTs" min="70" max="140" value="100"></label>
     <label for="pB">Card outline <input type="range" id="pB" min="0" max="3" value="0"></label>
     <label for="pP">Card padding <input type="range" id="pP" min="0" max="40" value="0"></label>
     <label for="pR">Card corners <input type="range" id="pR" min="0" max="30" value="0"></label>
     <label for="pA">Line up cards <select id="pA"><option value="start">Top</option><option value="center">Middle</option><option value="stretch">Same height</option></select></label>
     <label for="pMs">Magazine page shadow <input type="range" id="pMs" min="0" max="30" value="14"></label>
     <label for="pRb">&ldquo;Read the article&rdquo; button <select id="pRb"><option value="1">Show</option><option value="0">Hide</option></select></label>
-    <label for="pH">Headline under the page <select id="pH"><option value="1">Show</option><option value="0">Hide</option></select></label>
-    <label for="pQ">Quote under the page <select id="pQ"><option value="1">Show</option><option value="0">Hide</option></select></label>
-    <label for="pTa">Text align <select id="pTa"><option value="left">Left</option><option value="center">Centre</option></select></label>
+    <label for="lS">Heading size <input type="range" id="lS" min="10" max="28" value="13"></label>
+    <label for="lG">Gap under heading <input type="range" id="lG" min="0" max="40" value="16"></label>
+    <label for="lF">Heading font <select id="lF"><option value="inherit">Same as page (Poppins)</option><option value="'Times New Roman',serif">Times New Roman</option><option value="'Cormorant Garamond',serif">Cormorant Garamond</option><option value="'Cinzel',serif">Cinzel</option></select></label>
+    <label for="lA">Heading align <select id="lA"><option value="left">Left</option><option value="center">Centre</option></select></label>
+    <label for="lC">Heading colour <input type="color" id="lC" value="#17121d"></label>
     <button type="button" id="pReset">Reset cards</button>
   </div>
   <div class="layoutline"><em>Your layout:</em> <span id="layoutText"></span> <button type="button" id="copyBtn">Copy</button></div>
@@ -356,20 +361,20 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
       <p class="eyebrow">In the press</p>
       <div class="press" id="press">
         <article class="pcard text" data-name="Asian Voice">
+          <h3 class="plabel">Asian Voice UK Magazine</h3>
           <a class="mag" href="https://editions.abplgroup.com/books/Diwali-Magazine-2026/#p=58" target="_blank" rel="noopener" aria-label="Read the article in The Asian Voice Diwali Magazine 2026, page 58">
             <img src="https://editions.abplgroup.com/books/Diwali-Magazine-2026/files/large/db7fc141d41825dd7205f6136a075157.webp" alt="Page 58 of The Asian Voice Diwali Magazine 2026: Finding her rhythm on the conductor&rsquo;s podium" loading="lazy" width="1980" height="2800">
             <span class="read">Read the article</span>
           </a>
-          <h2 class="ph">Finding her rhythm on the conductor&rsquo;s podium</h2>
-          <p class="source">The Asian Voice, UK &middot; Diwali Magazine 2026</p>
-          <p class="pull">&ldquo;[She] is carving a space for herself in the traditionally male-dominated world of classical music, while working to make music education more accessible and inspire the next generation of musicians.&rdquo;</p>
-        </article>
+</article>
         <div class="pcard embed" data-name="Times Now">
+          <h3 class="plabel">Times Now on Instagram</h3>
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgfkDL7FPJG/" data-instgrm-version="14" style="margin:0 auto;max-width:540px;min-width:280px;width:100%">
             <a href="https://www.instagram.com/p/DgfkDL7FPJG/" target="_blank" rel="noopener">Times Now on Instagram</a>
           </blockquote>
         </div>
         <div class="pcard embed" data-name="CSR Journal">
+          <h3 class="plabel">The CSR Journal on X</h3>
           <blockquote class="twitter-tweet" data-dnt="true">
             <p lang="en" dir="ltr">Indian musician Yaashvi Kedia has made her mark on the international stage by leading an orchestra of 80 musicians in Caracas, Venezuela.</p>
             &mdash; The CSR Journal (@thecsrjournal) <a href="https://twitter.com/thecsrjournal/status/2128731209404698702" target="_blank" rel="noopener">4 December 2026</a>
@@ -506,22 +511,22 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 document.addEventListener('click',function(e){var a=e.target.closest('a.frame,a.vid,a.vt');if(!a)return;var m=(a.getAttribute('href')||'').match(/youtu\.be\/([\w-]{6,})/);if(!m)return;e.preventDefault();
 if(getComputedStyle(a).position==='static')a.style.position='relative';var f=document.createElement('iframe');f.className='yt-in';f.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.getAttribute('aria-label')||'Video';f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');a.appendChild(f);a.removeAttribute('href');a.style.cursor='default';},false);})();</script>
 <script>(function(){
-  var KEY='yk-home-press-v2',wrap=document.getElementById('press'),de=document.documentElement;
-  var ids=['pGap','pW','pTs','pB','pP','pR','pA','pMs','pRb','pTa','pH','pQ'],vars=['--pg','--pw','--pts','--pb','--pp','--pr','--pa','--msh','--mro','--pta','',''],unit=['px','px','','px','px','px','','px','','','',''],DEF=['32','540','100','0','0','0','start','14','1','left','1','1'];
+  var KEY='yk-home-press-v3',wrap=document.getElementById('press'),de=document.documentElement;
+  var ids=['pGap','pW','pB','pP','pR','pA','pMs','pRb','lS','lG','lF','lA','lC'],vars=['--pg','--pw','--pb','--pp','--pr','--pa','--msh','--mro','--ls','--lg','--lf','--la','--lc'],unit=['px','px','px','px','px','','px','','px','px','','',''],DEF=['32','540','0','0','0','start','14','1','13','16','inherit','left','#17121d'];var touchedC=false;
   var start=cards().map(nm);
   function cards(){return Array.prototype.slice.call(wrap.children);}
   function nm(e){return e.getAttribute('data-name');}
-  function apply(){ids.forEach(function(id,i){var v=document.getElementById(id).value;if(vars[i])de.style.setProperty(vars[i],id==='pTs'?v/100:v+unit[i]);});var t=document.querySelector('.pcard.text');t.classList.toggle('noh',document.getElementById('pH').value==='0');t.classList.toggle('noq',document.getElementById('pQ').value==='0');}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify({order:cards().map(nm),v:ids.map(function(id){return document.getElementById(id).value})}));}catch(e){}}
+  function apply(){ids.forEach(function(id,i){var v=document.getElementById(id).value;if(id==='lC'&&!touchedC)return;de.style.setProperty(vars[i],v+unit[i]);});}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({order:cards().map(nm),v:ids.map(function(id){return document.getElementById(id).value}),c:touchedC}));}catch(e){}}
   function setOrder(o){o.forEach(function(n){cards().forEach(function(c){if(nm(c)===n)wrap.appendChild(c);});});mark();}
   function mark(){var l=cards();l.forEach(function(c,i){var k=c.querySelector(':scope > .ctl');if(k){k.querySelector('.up').disabled=i===0;k.querySelector('.dn').disabled=i===l.length-1;}});}
   cards().forEach(function(c){var k=document.createElement('div');k.className='ctl';var s=document.createElement('span');s.textContent=nm(c);k.appendChild(s);
     [['\u2190',-1,'up'],['\u2192',1,'dn']].forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a[0];b.className=a[2];b.setAttribute('aria-label','Move '+nm(c)+(a[1]<0?' left':' right'));
       b.addEventListener('click',function(){var l=cards(),i=l.indexOf(c),j=i+a[1];if(j<0||j>=l.length)return;if(a[1]<0)wrap.insertBefore(c,l[j]);else wrap.insertBefore(l[j],c);mark();save();});k.appendChild(b);});
     c.appendChild(k);});
-  ids.forEach(function(id){['input','change'].forEach(function(ev){document.getElementById(id).addEventListener(ev,function(){apply();save();});});});
-  document.getElementById('pReset').addEventListener('click',function(){ids.forEach(function(id,i){document.getElementById(id).value=DEF[i];});setOrder(start);apply();save();});
-  try{var st=JSON.parse(localStorage.getItem(KEY)||'null');if(st){if(st.order)setOrder(st.order);if(st.v)st.v.forEach(function(v,i){if(v!=null)document.getElementById(ids[i]).value=v;});}}catch(e){}
+  ids.forEach(function(id){['input','change'].forEach(function(ev){document.getElementById(id).addEventListener(ev,function(){if(id==='lC')touchedC=true;apply();save();});});});
+  document.getElementById('pReset').addEventListener('click',function(){touchedC=false;de.style.removeProperty('--lc');ids.forEach(function(id,i){document.getElementById(id).value=DEF[i];});setOrder(start);apply();save();});
+  try{var st=JSON.parse(localStorage.getItem(KEY)||'null');if(st){if(st.order)setOrder(st.order);if(st.v)st.v.forEach(function(v,i){if(v!=null)document.getElementById(ids[i]).value=v;});if(st.c)touchedC=true;}}catch(e){}
   apply();mark();
 })();</script>
 <script async src="https://www.instagram.com/embed.js"></script>
