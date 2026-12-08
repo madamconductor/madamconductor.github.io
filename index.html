@@ -231,12 +231,12 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 .plogos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--pc,4),minmax(0,1fr));gap:var(--pg,40px) 28px;align-items:center;justify-items:center}
 .plogos img{display:block;width:100%;max-width:var(--pl,180px);height:calc(var(--pl,180px)*.6);object-fit:contain}
 .phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:var(--bp,space-between);gap:18px 48px;margin-bottom:var(--hb,64px)}
-.article .phead .eyebrow{margin:0}
+.article .phead .eyebrow{margin:0;font-size:var(--ts,14px)}
 .pmore{margin:0}
 .pmore a{display:inline-block;padding:var(--bpad,13px) calc(var(--bpad,13px)*2);border:1px solid var(--section-acc);color:var(--section-tx);text-decoration:none;font-size:var(--bs,14px);font-weight:500;letter-spacing:var(--bls,.32em);text-transform:uppercase;transition:background .25s,color .25s}
 .pmore a:hover,.pmore a:focus-visible{background:var(--section-acc);color:var(--section-bg)}
 @media(max-width:700px){.plogos{grid-template-columns:1fr 1fr}}
-#ppanel{position:fixed;right:8px;bottom:10px;z-index:99999;width:170px;max-height:70vh;overflow:auto;background:#fff;color:#111;border:2px solid #c58ee6;border-radius:12px;padding:10px 12px;font:12px/1.4 Poppins,sans-serif}
+#ppanel{position:fixed;right:8px;bottom:10px;z-index:99999;width:200px;max-height:92vh!important;max-height:70vh;overflow:auto;background:#fff;color:#111;border:2px solid #c58ee6;border-radius:12px;padding:10px 12px;font:12px/1.4 Poppins,sans-serif}
 #ppanel label{display:block;margin-top:8px}#ppanel input[type=range],#ppanel input[type=text]{width:100%}#ppanel summary{cursor:pointer;font-weight:500}#ppanel button{margin-top:10px;padding:6px 12px}
 </style>
 </head>
@@ -470,7 +470,7 @@ if(getComputedStyle(a).position==='static')a.style.position='relative';var f=doc
 <script>
 if(location.hash==='#adjust'){(function(){
 var sec=document.querySelector('section.article'),d=document.createElement('details');d.id='ppanel';d.open=true;
-d.innerHTML='<summary>Press button</summary><label>Button place <select data-v="--bp"><option value="space-between">right edge</option><option value="flex-start">next to title</option></select></label><label>Text size<input type="range" min="10" max="24" step="0.5" value="14" data-v="--bs" data-u="px"></label><label>Letter width<input type="range" min="0" max="0.6" step="0.01" value="0.32" data-v="--bls" data-u="em"></label><label>Box size<input type="range" min="6" max="26" value="13" data-v="--bpad" data-u="px"></label><label>Space below title<input type="range" min="20" max="140" value="64" data-v="--hb" data-u="px"></label><button id="pcopy">Copy my choices</button>';
+d.innerHTML='<summary>Press title and button</summary><label>Button place <select data-v="--bp"><option value="space-between">right edge</option><option value="flex-start">next to title</option></select></label><label>"In the press" size<input type="range" min="10" max="40" step="0.5" value="14" data-v="--ts" data-u="px"></label><label>Button text size<input type="range" min="10" max="24" step="0.5" value="14" data-v="--bs" data-u="px"></label><label>Letter width<input type="range" min="0" max="0.6" step="0.01" value="0.32" data-v="--bls" data-u="em"></label><label>Box size<input type="range" min="6" max="26" value="13" data-v="--bpad" data-u="px"></label><label>Space below title<input type="range" min="20" max="140" value="64" data-v="--hb" data-u="px"></label><button id="pcopy">Copy my choices</button>';
 document.body.appendChild(d);var ch={};
 d.querySelectorAll('[data-v]').forEach(function(c){c.oninput=function(){var k=c.dataset.v,v=c.value+(c.dataset.u||'');sec.style.setProperty(k,v);ch[k.slice(2)]=v}});
 var out=document.createElement('textarea');out.readOnly=true;out.rows=5;out.style.cssText='width:100%;margin-top:8px;font:11px/1.4 monospace;color:#111;background:#f4eefa;border:1px solid #c58ee6';d.appendChild(out);
