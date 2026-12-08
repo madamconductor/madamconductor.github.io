@@ -474,7 +474,11 @@ var sec=document.querySelector('section.article'),d=document.createElement('deta
 d.innerHTML='<summary>Press button</summary><label>Button place <select data-v="--bp"><option value="space-between">right edge</option><option value="flex-start">next to title</option></select></label><label>Text size<input type="range" min="10" max="24" step="0.5" value="14" data-v="--bs" data-u="px"></label><label>Letter width<input type="range" min="0" max="0.6" step="0.01" value="0.32" data-v="--bls" data-u="em"></label><label>Box size<input type="range" min="6" max="26" value="13" data-v="--bpad" data-u="px"></label><label>Space below title<input type="range" min="20" max="140" value="64" data-v="--hb" data-u="px"></label><button id="pcopy">Copy my choices</button>';
 document.body.appendChild(d);var ch={};
 d.querySelectorAll('[data-v]').forEach(function(c){c.oninput=function(){var k=c.dataset.v,v=c.value+(c.dataset.u||'');sec.style.setProperty(k,v);ch[k.slice(2)]=v}});
-d.querySelector('#pcopy').onclick=function(){var t='Homepage press button: '+(Object.keys(ch).map(function(k){return k+' '+ch[k]}).join(', ')||'keep as is'),b=this;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!'},function(){prompt('Copy this',t)})};
+var out=document.createElement('textarea');out.readOnly=true;out.rows=5;out.style.cssText='width:100%;margin-top:8px;font:11px/1.4 monospace;color:#111;background:#f4eefa;border:1px solid #c58ee6';d.appendChild(out);
+function txt(){out.value='Homepage press button: '+(Object.keys(ch).map(function(k){return k+' '+ch[k]}).join(', ')||'keep as is')}
+txt();d.addEventListener('input',txt);d.addEventListener('change',txt);out.onclick=function(){out.select()};
+d.querySelector('#pcopy').onclick=function(){var b=this;txt();out.focus();out.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+if(ok){b.textContent='Copied!'}else if(navigator.clipboard){navigator.clipboard.writeText(out.value).then(function(){b.textContent='Copied!'},function(){b.textContent='Copy the text below'})}else{b.textContent='Copy the text below'}};
 setTimeout(function(){sec.scrollIntoView()},600);
 })()}
 </script>
