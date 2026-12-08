@@ -245,13 +245,14 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 .subbtn{background:none;border:0;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--white);text-shadow:0 1px 10px rgba(11,9,16,.85);padding:4px 0;line-height:inherit}
 .subbtn:hover,.has-sub.open .subbtn{color:var(--mh,#c58ee6)}
 .subbtn span{font-size:9px;letter-spacing:0}
-.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:var(--mw,210px);padding:10px 0;background:var(--mbg,#151019);text-align:var(--mal,left);display:none;z-index:20}
+.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:var(--mw,210px);padding:10px 0;background:color-mix(in srgb,var(--mbg,#2b2249) var(--mo,55%),transparent);-webkit-backdrop-filter:blur(var(--mblur,10px));backdrop-filter:blur(var(--mblur,10px));text-align:var(--mal,center);display:none;z-index:20}
 .sub a{display:block;padding:10px 20px;white-space:nowrap;font-size:var(--ms,11px);color:var(--mtx,#ffffff);text-shadow:none}
 .sub a:hover,.sub a:focus-visible{color:var(--mh,#c58ee6)}
 .has-sub.open .sub,.has-sub:focus-within .sub{display:block}
 @media(hover:hover){.has-sub:hover .sub{display:block}}
 @media(max-width:700px){.sub{left:0;transform:none}}
 </style>
+<style>header.stick{position:fixed;transition:background .3s}header.stick.down{background:rgba(21,16,25,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}</style>
 </head>
 <body>
 
@@ -507,12 +508,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);
 </script>
 <div id="mpanel" style="position:fixed;left:8px;bottom:8px;z-index:99999;width:200px;max-height:92vh;overflow:auto;background:#fff;color:#111;border:2px solid #c58ee6;border-radius:12px;padding:10px 12px;font:12px/1.4 sans-serif">
 <b>Drop-down menu</b>
-<label style="display:block;margin-top:8px">Box colour <input type="color" value="#151019" data-v="--mbg"></label>
+<label style="display:block;margin-top:8px">Box colour <input type="color" value="#2b2249" data-v="--mbg"></label>
+<label style="display:block;margin-top:8px">Box strength (0 = clear)<input type="range" min="0" max="100" value="55" data-v="--mo" data-u="%" style="width:100%"></label>
+<label style="display:block;margin-top:8px">Frosted blur<input type="range" min="0" max="30" value="10" data-v="--mblur" data-u="px" style="width:100%"></label>
 <label style="display:block;margin-top:8px">Text colour <input type="color" value="#ffffff" data-v="--mtx"></label>
 <label style="display:block;margin-top:8px">Hover colour <input type="color" value="#c58ee6" data-v="--mh"></label>
 <label style="display:block;margin-top:8px">Text size<input type="range" min="9" max="18" step="0.5" value="11" data-v="--ms" data-u="px" style="width:100%"></label>
 <label style="display:block;margin-top:8px">Box width<input type="range" min="150" max="320" value="210" data-v="--mw" data-u="px" style="width:100%"></label>
-<label style="display:block;margin-top:8px">Text position <select data-v="--mal"><option>left</option><option>center</option><option>right</option></select></label>
+<label style="display:block;margin-top:8px">Text position <select data-v="--mal"><option>left</option><option selected>center</option><option>right</option></select></label>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="stick"> Menu stays when scrolling (suggestion)</label>
 <textarea readonly rows="4" style="width:100%;margin-top:8px;font:11px monospace">Menu: keep as is</textarea></div>
 <script>
 (function(){var p=document.getElementById('mpanel'),o=p.querySelector('textarea'),ch={};
@@ -520,6 +524,13 @@ function f(e){var c=e.target;if(!c.dataset.v)return;var v=c.value+(c.dataset.u||
 o.value='Menu: '+Object.keys(ch).map(function(k){return k+' '+ch[k]}).join(', ')}
 p.addEventListener('input',f);p.addEventListener('change',f);o.onclick=function(){o.select()};
 var li=document.querySelector('.has-sub');li.classList.add('open');p.addEventListener('click',function(e){e.stopPropagation();li.classList.add('open')});})();
+</script>
+<script>
+(function(){var h=document.querySelector('header'),c=document.getElementById('stick'),o=document.querySelector('#mpanel textarea');
+function sc(){h.classList.toggle('down',c.checked&&scrollY>40)}
+addEventListener('scroll',sc,{passive:true});
+c.addEventListener('change',function(){h.classList.toggle('stick',c.checked);sc();setTimeout(function(){o.value=o.value.replace(/, stays when scrolling/,'')+(c.checked?', stays when scrolling':'')})});
+document.getElementById('mpanel').addEventListener('input',function(){if(c.checked&&!/stays when/.test(o.value))o.value+=', stays when scrolling'});})();
 </script>
 </body>
 </html>
