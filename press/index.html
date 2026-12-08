@@ -28,9 +28,26 @@ ul.list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr
 .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px}.links a:hover{text-decoration:underline}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.grid,ul.list{grid-template-columns:1fr}header{justify-content:center}}
-</style></head>
+</style><style>
+header{position:sticky;top:0;z-index:30;transition:transform .35s ease}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(21,16,25,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .3s}
+header.down::before{opacity:1}
+header.hide{transform:translateY(-100%)}
+.has-sub{position:relative}
+.subbtn{background:none;border:0;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:inherit;padding:4px 0}
+.subbtn:hover,.has-sub.open .subbtn,.has-sub.here .subbtn{color:#c58ee6}
+.subbtn span{font-size:9px;letter-spacing:0}
+.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:210px;padding:10px 0;text-align:center;display:none;z-index:40;color:#fff;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+header.down .sub{background:rgba(21,16,25,.72)}
+.sub a{display:block;padding:10px 20px;white-space:nowrap}
+.sub a:hover,.sub a[aria-current]{color:#c58ee6}
+.has-sub.open .sub,.has-sub:focus-within .sub{display:block}
+@media(hover:hover){.has-sub:hover .sub{display:block}}
+@media(max-width:700px){.sub{left:0;transform:none}}
+</style>
+</head>
 <body>
-<header><a class="brand" href="../">Yaashvi Kedia</a><nav aria-label="Main"><ul><li><a href="../about/">About Me</a></li><li><a href="../performances/">Performances</a></li><li><a href="../projects/">Projects</a></li><li><a href="../maestera/">Maestera</a></li><li><a href="../gallery/">Gallery</a></li><li><a href="../contact/">Contact</a></li></ul></nav></header>
+<header><a class="brand" href="../">Yaashvi Kedia</a><nav aria-label="Main"><ul><li class="has-sub here"><button type="button" class="subbtn" aria-expanded="false">About <span aria-hidden="true">&#9662;</span></button><div class="sub"><a href="../about/">About Me</a><a href="../press/" aria-current="page">Media &amp; Press</a><a href="../gallery/">Gallery</a></div></li><li><a href="../performances/">Performances</a></li><li><a href="../projects/">Projects</a></li><li><a href="../maestera/">Maestera</a></li><li><a href="../contact/">Contact</a></li></ul></nav></header>
 <main><h1>In the press</h1>
 <div class="grid"><article class="card"><a class="frame" href="https://editions.abplgroup.com/books/Diwali-Magazine-2026/#p=58" target="_blank" rel="noopener" aria-label="Read page 58 of The Asian Voice Diwali Magazine 2026"><img src="https://editions.abplgroup.com/books/Diwali-Magazine-2026/files/large/db7fc141d41825dd7205f6136a075157.webp" alt="Page 58: Finding her rhythm on the conductor&rsquo;s podium"></a><a class="cap" href="https://editions.abplgroup.com/books/Diwali-Magazine-2026/#p=58" target="_blank" rel="noopener"><h2>The Asian Voice</h2><p class="desc">UK British Asian weekly</p><p class="meta">Print magazine · Diwali 2026</p></a></article><article class="card"><div class="frame ig"><iframe src="https://www.instagram.com/p/DgfkDL7FPJG/embed/" title="Post by Times Now" loading="lazy" scrolling="no" allowfullscreen></iframe></div><a class="cap" href="https://www.instagram.com/p/DgfkDL7FPJG/" target="_blank" rel="noopener"><h2>Times Now</h2><p class="desc">Indian English news channel</p><p class="meta">Instagram · 3 Dec 2026</p></a></article><article class="card"><div class="frame ig"><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7534496801530277888?collapsed=1" title="Post by The CSR Journal" loading="lazy" scrolling="no" allowfullscreen></iframe></div><a class="cap" href="https://www.linkedin.com/posts/yaashvikedia-indianmusic-womeninmusic-ugcPost-7534496801530277888-zy13/" target="_blank" rel="noopener"><h2>The CSR Journal</h2><p class="desc">Mumbai-based news platform</p><p class="meta">LinkedIn · 4 Dec 2026</p></a></article><article class="card"><div class="frame ig"><iframe src="https://www.instagram.com/reel/DgrXXfsshpT/embed/" title="Post by Home Grown Voices" loading="lazy" scrolling="no" allowfullscreen></iframe></div><a class="cap" href="https://www.instagram.com/homegrownvoices/reel/DgrXXfsshpT/" target="_blank" rel="noopener"><h2>Home Grown Voices</h2><p class="desc">Indian youth culture platform</p><p class="meta">Instagram · 7 Dec 2026</p></a></article></div>
 <ul class="list"><li><h2>The CSR Journal</h2><p class="desc">Mumbai-based news platform</p><p class="links"><a class="meta" href="https://x.com/thecsrjournal/status/2128731209404698702" target="_blank" rel="noopener">X · 4 Dec 2026</a><a class="meta" href="https://www.instagram.com/reel/DghApTXIyLk/" target="_blank" rel="noopener">Instagram · 4 Dec 2026</a><a class="meta" href="https://www.youtube.com/shorts/6w0phHLAL8g" target="_blank" rel="noopener">YouTube · 4 Dec 2026</a><a class="meta" href="https://www.threads.com/@thecsrjournal/post/DghAuKHiI0d" target="_blank" rel="noopener">Threads · 4 Dec 2026</a></p></li><li><h2>NRI Focus</h2><p class="desc">News for overseas Indians</p><p class="links"><a class="meta" href="https://www.facebook.com/reel/1836582877617747" target="_blank" rel="noopener">Facebook · 4 Dec 2026</a></p></li><li><h2>The Bharat Post</h2><p class="desc">Indian digital news platform</p><p class="links"><a class="meta" href="https://www.facebook.com/share/p/1CEHrZpExx/" target="_blank" rel="noopener">Facebook · 4 Dec 2026</a></p></li><li><h2>Impaktors</h2><p class="desc">Human impact media platform</p><p class="links"><a class="meta" href="https://www.instagram.com/impaktorsofficial/reel/DgsOTfJNRqJ/" target="_blank" rel="noopener">Instagram · 8 Dec 2026</a></p></li><li><h2>Indianow</h2><p class="links"><a class="meta" href="https://www.instagram.com/indianow.official/reel/DghJf9esCyQ/" target="_blank" rel="noopener">Instagram · 4 Dec 2026</a></p></li><li><h2>Chandrasen Verma</h2><p class="desc">Founder, Aaj Ki Khabar</p><p class="links"><a class="meta" href="https://www.linkedin.com/posts/chandrasenverma_womeninmusic-indianmusic-leadership-ugcPost-7534565972402397184-jzzw/" target="_blank" rel="noopener">LinkedIn · 4 Dec 2026</a></p></li><li><h2>enesiobelotti</h2><p class="desc">Brazilian digital creator</p><p class="links"><a class="meta" href="https://www.instagram.com/enesiobelotti/reel/Dgf6TZkNXhZ/" target="_blank" rel="noopener">Instagram 1 · 3 Dec 2026</a><a class="meta" href="https://www.instagram.com/enesiobelotti/reel/Dgf5ayivDLy/" target="_blank" rel="noopener">Instagram 2 · 3 Dec 2026</a></p></li></ul></main>
@@ -38,4 +55,16 @@ ul.list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr
 function fit(){document.querySelectorAll('.ig').forEach(function(f){var s=f.clientWidth/326,i=f.firstChild;i.style.transform='scale('+s+')';i.style.height=(f.clientHeight/s)+'px'})}
 addEventListener('resize',fit);fit();
 </script>
+<script>
+(function(){var h=document.querySelector('header'),li=h.querySelector('.has-sub'),b=li.querySelector('.subbtn'),last=scrollY;
+function set(o){li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!li.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!li.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});
+function sc(){var y=Math.max(0,scrollY);h.classList.toggle('down',y>40);
+if(y<=40){h.classList.remove('hide')}else if(y>last+4){h.classList.add('hide');set(false);if(h.contains(document.activeElement))document.activeElement.blur()}else if(y<last-4){h.classList.remove('hide')}
+if(Math.abs(y-last)>4||y<=40)last=y}
+addEventListener('scroll',sc,{passive:true});h.addEventListener('focusin',function(){h.classList.remove('hide')});sc();})();
+</script>
+<script>if(/githack/.test(location.host))document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!/^(https?:|mailto:|#)/.test(h)&&/\/$/.test(h))a.setAttribute('href',h+'index.html')});</script>
 </body></html>

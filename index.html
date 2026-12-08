@@ -516,5 +516,6 @@ if(y<=40){h.classList.remove('hide')}else if(y>last+4){h.classList.add('hide');l
 if(Math.abs(y-last)>4||y<=40)last=y}
 addEventListener('scroll',sc,{passive:true});h.addEventListener('focusin',function(){h.classList.remove('hide')});sc();})();
 </script>
+<script>if(/githack/.test(location.host))document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!/^(https?:|mailto:|#)/.test(h)&&/\/$/.test(h))a.setAttribute('href',h+'index.html')});</script>
 </body>
 </html>
