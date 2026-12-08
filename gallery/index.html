@@ -63,6 +63,7 @@ h1{font-family:"Cinzel",serif;font-weight:400;text-transform:uppercase;letter-sp
 #lbx{top:18px;right:18px}#lbp{left:18px;top:50%}#lbn{right:18px;top:50%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:700px){.grid{column-count:min(var(--cols),2)}header{justify-content:center}}
+@media (max-width:700px){.grid .ph[data-i="1"],.grid .ph[data-i="11"]{column-span:all;display:block;width:100%}}
 </style><style>
 header{position:relative;z-index:30}
 .has-sub{position:relative}
@@ -124,6 +125,7 @@ header.below{padding-bottom:52px}
     <button type="button" class="ph" data-i="13"><img src="img/photo-48.jpg" width="1400" height="933" loading="lazy" alt="Yaashvi Kedia, gallery photo 14"></button>
   </div>
 </main>
+<script>(function(){var g=document.getElementById('grid'),q=function(i){return g.querySelector('[data-i="'+i+'"]')},m=matchMedia('(max-width:700px)');function f(){var o=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];if(m.matches)o=[11,0,2,3,4,5,6,7,8,9,10,1,12,13];o.forEach(function(i){g.appendChild(q(i))})}m.addEventListener('change',f);f()})();</script>
 <div id="lb" hidden role="dialog" aria-label="Photo viewer"><img id="lbi" alt=""><button type="button" id="lbx" aria-label="Close">&times;</button><button type="button" id="lbp" aria-label="Previous photo">&lsaquo;</button><button type="button" id="lbn" aria-label="Next photo">&rsaquo;</button></div>
 <script>
 (function(){

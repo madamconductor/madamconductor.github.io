@@ -100,6 +100,7 @@ details.item summary:hover .n{color:var(--violet)}
 .note{margin-top:22px;font-size:13px;font-style:italic;color:#6b6475}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:820px){.vgrid{grid-template-columns:1fr}.item{grid-template-columns:52px 1fr}.item .p{grid-column:2;text-align:left}header{justify-content:center}}
+@media (max-width:820px){h2.grp.tap{display:flex;justify-content:space-between;cursor:pointer}h2.grp.tap::after{content:"+"}h2.grp.tap.open::after{content:"\2212"}details.item.shut{display:none}}
 </style><style>
 header{position:relative;z-index:30}
 .has-sub{position:relative}
@@ -189,6 +190,8 @@ header.below{padding-bottom:52px}
     <details class="item"><summary><span class="y">2020</span><div><div class="n">D&#237;a de los Muertos with the Mexican Embassy</div><div class="w">Vocal arrangement, Mexican Embassy event</div></div><span class="p">Online</span></summary><div class="more">Vocal arrangements of Mexican folk music for a virtual event organised by the Mexican Embassy during Covid.</div></details>
   </div></div>
 </main>
+<script>document.querySelectorAll('h2.grp').forEach(function(h){var items=[],n=h.nextElementSibling;while(n&&!n.matches('h2.grp')){if(n.matches('details.item'))items.push(n);n=n.nextElementSibling}var m=matchMedia('(max-width:820px)');function set(o){h.classList.toggle('open',o);h.setAttribute('aria-expanded',o);items.forEach(function(d){d.classList.toggle('shut',!o)})}function mode(){h.classList.toggle('tap',m.matches);if(m.matches){h.tabIndex=0;set(false)}else{h.removeAttribute('tabindex');set(true);h.removeAttribute('aria-expanded')}}h.addEventListener('click',function(){if(m.matches)set(!h.classList.contains('open'))});h.addEventListener('keydown',function(e){if(m.matches&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});m.addEventListener('change',mode);mode()});</script>
+
 <script>
 (function(){
   var KEY='yk-perf-v4',root=document.documentElement,s=document.getElementById('hS'),c=document.getElementById('hC'),f=document.getElementById('hF'),gm=document.getElementById('gM'),na=document.getElementById('nA'),ny=document.getElementById('nY'),ns=document.getElementById('nS');
