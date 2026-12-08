@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Homepage press ideas (draft)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0910;--tx:#ffffff;--acc:#c58ee6;--hs:42px;--pad:70px;--al:left;--f:"Cormorant Garamond"}
+body{font-family:Poppins,sans-serif;background:#222}
+.bar{position:sticky;top:0;z-index:9;background:#fff;color:#111;padding:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px}
+.bar button{padding:6px 12px;border:1px solid #888;border-radius:20px;background:#fff;color:#111;cursor:pointer}.bar button.on{background:#c58ee6}
+section{display:none;background:var(--bg);color:var(--tx);padding:var(--pad) 8%;text-align:var(--al);min-height:60vh}section.on{display:block}
+.eb{font-size:14px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:26px}
+h2{font-family:var(--f),serif;font-weight:400;font-size:var(--hs);line-height:1.15}
+.src{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.q{margin-top:26px;font:italic 23px/1.45 var(--f),serif}
+.btn{display:inline-block;margin-top:34px;padding:12px 26px;border:1px solid var(--acc);color:var(--tx);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px;font-family:var(--f),serif;font-size:calc(var(--hs)*.65);text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:48px;align-items:center}.split img{width:100%;display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
+.fr{aspect-ratio:3/4;overflow:hidden;position:relative;background:#fff}.fr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fr iframe{position:absolute;top:0;left:0;width:326px;height:600px;border:0;transform-origin:0 0}
+figcaption{font-family:var(--f),serif;font-size:20px;margin-top:10px}
+@media(max-width:700px){.names,.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar"><button data-i="1">1. Quote</button><button data-i="2">2. Outlet names</button><button data-i="3">3. Magazine page</button><button data-i="4">4. Four cards</button>
+<label>Background <input type="color" data-v="--bg" value="#0b0910"></label><label>Text <input type="color" data-v="--tx" value="#ffffff"></label><label>Accent <input type="color" data-v="--acc" value="#c58ee6"></label>
+<label>Heading size <input type="range" min="24" max="70" value="42" data-v="--hs" data-u="px"></label><label>Spacing <input type="range" min="20" max="160" value="70" data-v="--pad" data-u="px"></label>
+<label>Position <select data-v="--al"><option>left</option><option>center</option><option>right</option></select></label>
+<label>Font <select data-v="--f"><option value='"Cormorant Garamond"'>Cormorant Garamond</option><option value='"Times New Roman"'>Times New Roman</option><option value="Poppins">Poppins</option></select></label>
+<label>Button words <input id="words" value="All press coverage"></label><button id="copy">Copy my choice</button></div>
+<section id="i1"><p class="eb">In the press</p><h2>Finding her rhythm on the conductor&rsquo;s podium</h2><p class="src">The Asian Voice, UK &middot; 2026</p><p class="q">&ldquo;[She] is carving a space for herself in the traditionally male-dominated world of classical music, while working to make music education more accessible and inspire the next generation of musicians.&rdquo;</p><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section><section id="i2"><p class="eb">In the press</p><div class="names"><span>The Asian Voice</span><span>Times Now</span><span>The CSR Journal</span><span>Home Grown Voices</span><span>NRI Focus</span><span>The Bharat Post</span><span>Impaktors</span><span>Indianow</span></div><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section><section id="i3"><div class="split"><a href="https://editions.abplgroup.com/books/Diwali-Magazine-2026/#p=58" target="_blank" rel="noopener"><img src="https://editions.abplgroup.com/books/Diwali-Magazine-2026/files/large/db7fc141d41825dd7205f6136a075157.webp" alt="Asian Voice page 58"></a><div><p class="eb">In the press</p><h2>Finding her rhythm on the conductor&rsquo;s podium</h2><p class="src">The Asian Voice, UK &middot; 2026</p><p class="q">&ldquo;[She] is carving a space for herself in the traditionally male-dominated world of classical music, while working to make music education more accessible and inspire the next generation of musicians.&rdquo;</p><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></div></div></section><section id="i4"><p class="eb">In the press</p><div class="grid"><figure><div class="fr"><img src="https://editions.abplgroup.com/books/Diwali-Magazine-2026/files/large/db7fc141d41825dd7205f6136a075157.webp" alt=""></div><figcaption>The Asian Voice</figcaption></figure><figure><div class="fr"><iframe src="https://www.instagram.com/p/DgfkDL7FPJG/embed/"></iframe></div><figcaption>Times Now</figcaption></figure><figure><div class="fr"><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7534496801530277888?collapsed=1"></iframe></div><figcaption>The CSR Journal</figcaption></figure><figure><div class="fr"><iframe src="https://www.instagram.com/reel/DgrXXfsshpT/embed/"></iframe></div><figcaption>Home Grown Voices</figcaption></figure></div><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section>
+<script>
+var cur=1,ch={};
+function show(i){cur=i;document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id=='i'+i)});document.querySelectorAll('[data-i]').forEach(function(b){b.classList.toggle('on',b.dataset.i==i)});fit()}
+function fit(){document.querySelectorAll('.on .fr iframe').forEach(function(f){var p=f.parentNode,s=p.clientWidth/326;f.style.transform='scale('+s+')';f.style.height=p.clientHeight/s+'px'})}
+document.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){show(b.dataset.i)}});
+document.querySelectorAll('[data-v]').forEach(function(c){c.oninput=function(){var v=c.value+(c.dataset.u||'');document.documentElement.style.setProperty(c.dataset.v,v);ch[c.dataset.v.slice(2)]=v}});
+var w=document.getElementById('words');w.oninput=function(){document.querySelectorAll('.lbl').forEach(function(l){l.textContent=w.value})};
+document.getElementById('copy').onclick=function(){var t='Homepage press idea '+cur+'. Button words: '+w.value+'. Changes: '+(Object.keys(ch).map(function(k){return k+' '+ch[k]}).join(', ')||'none');var b=this;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!'},function(){prompt('Copy this',t)})};
+addEventListener('resize',fit);show(1);
+</script></body></html>
