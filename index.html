@@ -244,13 +244,17 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 .subbtn{background:none;border:0;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--white);text-shadow:0 1px 10px rgba(11,9,16,.85);padding:4px 0;line-height:inherit}
 .subbtn:hover,.has-sub.open .subbtn{color:var(--mh,#c58ee6)}
 .subbtn span{font-size:9px;letter-spacing:0}
-.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:var(--mw,210px);padding:10px 0;background:color-mix(in srgb,var(--mbg,#2b2249) var(--mo,55%),transparent);-webkit-backdrop-filter:blur(var(--mblur,10px));backdrop-filter:blur(var(--mblur,10px));text-align:var(--mal,center);display:none;z-index:20}
+.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:var(--mw,210px);padding:10px 0;background:color-mix(in srgb,var(--mbg,#2b2249) var(--mo,0%),transparent);-webkit-backdrop-filter:blur(var(--mblur,3px));backdrop-filter:blur(var(--mblur,3px));text-align:var(--mal,center);display:none;z-index:20}
 .sub a{display:block;padding:10px 20px;white-space:nowrap;font-size:var(--ms,11px);color:var(--mtx,#ffffff);text-shadow:none}
 .sub a:hover,.sub a:focus-visible{color:var(--mh,#c58ee6)}
 .has-sub.open .sub,.has-sub:focus-within .sub{display:block}
 @media(hover:hover){.has-sub:hover .sub{display:block}}
 @media(max-width:700px){.sub{left:0;transform:none}}
 </style>
+<style>header.stick{position:fixed;transition:transform .35s ease}
+header.stick::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(21,16,25,var(--bar,.72));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .3s}
+header.stick.down::before{opacity:1}
+header.stick.hide{transform:translateY(-100%)}</style>
 </head>
 <body>
 
@@ -503,6 +507,13 @@ function set(o){li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
 b.addEventListener('click',function(){set(!li.classList.contains('open'))});
 document.addEventListener('click',function(e){if(!li.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});})();
+</script>
+<script>
+(function(){var h=document.querySelector('header'),li=h.querySelector('.has-sub'),last=scrollY;h.classList.add('stick');
+function sc(){var y=Math.max(0,scrollY);h.classList.toggle('down',y>40);
+if(y<=40){h.classList.remove('hide')}else if(y>last+4){h.classList.add('hide');li.classList.remove('open');if(h.contains(document.activeElement))document.activeElement.blur()}else if(y<last-4){h.classList.remove('hide')}
+if(Math.abs(y-last)>4||y<=40)last=y}
+addEventListener('scroll',sc,{passive:true});h.addEventListener('focusin',function(){h.classList.remove('hide')});sc();})();
 </script>
 </body>
 </html>
