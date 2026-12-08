@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Homepage press ideas (draft)</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#efe9f5;--tx:#17121d;--acc:#5a2d91;--hs:42px;--pad:70px;--al:left;--f:"Cormorant Garamond";--ls:40px}
+:root{--bg:#efe9f5;--tx:#17121d;--acc:#5a2d91;--hs:42px;--pad:70px;--al:left;--f:"Cormorant Garamond";--ls:180px}
 body{font-family:Poppins,sans-serif;background:#222}
 .bar{position:sticky;top:0;z-index:9;background:#fff;color:#111;padding:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px}
 .bar button{padding:6px 12px;border:1px solid #888;border-radius:20px;background:#fff;color:#111;cursor:pointer}.bar button.on{background:#c58ee6}
@@ -14,6 +14,7 @@ h2{font-family:var(--f),serif;font-weight:400;font-size:var(--hs);line-height:1.
 .names{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px;font-family:var(--f),serif;font-size:calc(var(--hs)*.65);text-align:center}
 .names span{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
 .logo{flex:none;width:var(--ls);height:var(--ls);object-fit:contain}
+.names .logo{width:100%;max-width:var(--ls);height:calc(var(--ls)*.6)}.names span{justify-content:center}
 .mix{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:56px;align-items:center;text-align:center}
 .mix .names{grid-template-columns:1fr 1fr}.mix .names span{justify-content:flex-start}
 .one figure{display:none}.one figure.on{display:block}
@@ -22,15 +23,15 @@ h2{font-family:var(--f),serif;font-weight:400;font-size:var(--hs);line-height:1.
 .fr{aspect-ratio:3/4;overflow:hidden;position:relative;background:#fff}.fr img{width:100%;height:100%;object-fit:cover;object-position:top}
 .fr iframe{position:absolute;top:0;left:0;width:326px;height:600px;border:0;transform-origin:0 0}
 figcaption{font-family:var(--f),serif;font-size:20px;margin-top:10px}
-@media(max-width:700px){.names,.mix .names{grid-template-columns:1fr}.mix{grid-template-columns:1fr}}
+@media(max-width:700px){.names,.mix .names{grid-template-columns:1fr 1fr}.mix{grid-template-columns:1fr}}
 </style></head><body>
 <div class="bar"><button data-i="1">1. Outlet names</button>
 <label>Background <input type="color" data-v="--bg" value="#efe9f5"></label><label>Text <input type="color" data-v="--tx" value="#17121d"></label><label>Accent <input type="color" data-v="--acc" value="#5a2d91"></label>
-<label>Heading size <input type="range" min="24" max="70" value="42" data-v="--hs" data-u="px"></label><label>Logo size <input type="range" min="24" max="80" value="40" data-v="--ls" data-u="px"></label><label>Spacing <input type="range" min="20" max="160" value="70" data-v="--pad" data-u="px"></label>
+<label hidden>Heading size <input type="range" min="24" max="70" value="42" data-v="--hs" data-u="px"></label><label>Logo size <input type="range" min="80" max="260" value="180" data-v="--ls" data-u="px"></label><label>Spacing <input type="range" min="20" max="160" value="70" data-v="--pad" data-u="px"></label>
 <label>Position <select data-v="--al"><option>left</option><option>center</option><option>right</option></select></label>
-<label>Font <select data-v="--f"><option value='"Cormorant Garamond"'>Cormorant Garamond</option><option value='"Times New Roman"'>Times New Roman</option><option value="Poppins">Poppins</option></select></label>
+<label hidden>Font <select data-v="--f"><option value='"Cormorant Garamond"'>Cormorant Garamond</option><option value='"Times New Roman"'>Times New Roman</option><option value="Poppins">Poppins</option></select></label>
 <label>Button words <input id="words" value="All press coverage"></label><button id="copy">Copy my choice</button></div>
-<section id="i1"><p class="eb">In the press</p><div class="names"><span><img class="logo" src="logos/the-asian-voice.png" alt="">The Asian Voice</span><span><img class="logo" src="logos/times-now.png" alt="">Times Now</span><span><img class="logo" src="logos/the-csr-journal.png" alt="">The CSR Journal</span><span><img class="logo" src="logos/home-grown-voices.png" alt="">Home Grown Voices</span><span><img class="logo" src="logos/nri-focus.png" alt="">NRI Focus</span><span><img class="logo" src="logos/the-bharat-post.png" alt="">The Bharat Post</span><span><img class="logo" src="logos/impaktors.png" alt="">Impaktors</span><span><img class="logo" src="logos/indianow.png" alt="">Indianow</span></div><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section>
+<section id="i1"><p class="eb">In the press</p><div class="names"><span><img class="logo" src="logos/the-asian-voice.png" alt="The Asian Voice"></span><span><img class="logo" src="logos/times-now.png" alt="Times Now"></span><span><img class="logo" src="logos/the-csr-journal.png" alt="The CSR Journal"></span><span><img class="logo" src="logos/home-grown-voices.png" alt="Home Grown Voices"></span><span><img class="logo" src="logos/nri-focus.png" alt="NRI Focus"></span><span><img class="logo" src="logos/the-bharat-post.png" alt="The Bharat Post"></span><span><img class="logo" src="logos/impaktors.png" alt="Impaktors"></span><span><img class="logo" src="logos/indianow.png" alt="Indianow"></span></div><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section>
 <script>
 var cur=1,ch={};
 function show(i){cur=i;document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id=='i'+i)});document.querySelectorAll('[data-i]').forEach(function(b){b.classList.toggle('on',b.dataset.i==i)});fit()}
