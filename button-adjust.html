@@ -338,7 +338,7 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
         <p class="eyebrow">In the press</p>
         <p class="pmore"><a href="press/index.html"><span>All press coverage</span> &rarr;</a></p>
       </div>
-      <ul class="plogos"><li><img src="logos/the-asian-voice.png" alt="The Asian Voice" loading="lazy"></li><li><img src="logos/times-now.png" alt="Times Now" loading="lazy"></li><li><img src="logos/the-csr-journal.png" alt="The CSR Journal" loading="lazy"></li><li><img src="logos/home-grown-voices.png" alt="Home Grown Voices" loading="lazy"></li><li><img src="logos/nri-focus.png" alt="NRI Focus" loading="lazy"></li><li><img src="logos/the-bharat-post.png" alt="The Bharat Post" loading="lazy"></li><li><img src="logos/impaktors.png" alt="Impaktors" loading="lazy"></li><li><img src="logos/indianow.png" alt="Indianow" loading="lazy"></li></ul>
+      <ul class="plogos"><li><img src="logos/the-asian-voice.png" alt="The Asian Voice" loading="lazy"></li><li><img src="logos/times-now.png" alt="Times Now" loading="lazy" style="--pl:168px"></li><li><img src="logos/the-csr-journal.png" alt="The CSR Journal" loading="lazy" style="--pl:206px"></li><li><img src="logos/home-grown-voices.png" alt="Home Grown Voices" loading="lazy"></li><li><img src="logos/nri-focus.png" alt="NRI Focus" loading="lazy" style="--pl:202px"></li><li><img src="logos/the-bharat-post.png" alt="The Bharat Post" loading="lazy"></li><li><img src="logos/impaktors.png" alt="Impaktors" loading="lazy"></li><li><img src="logos/indianow.png" alt="Indianow" loading="lazy"></li></ul>
     </div>
   </section>
 
@@ -475,7 +475,7 @@ d.innerHTML='<summary>Press section</summary><label>Button place <select data-v=
 document.body.appendChild(d);var ch={};
 d.querySelectorAll('[data-v]').forEach(function(c){c.oninput=function(){var k=c.dataset.v,v=c.value+(c.dataset.u||'');sec.style.setProperty(k,v);ch[k.slice(2)]=v}});
 var box=document.createElement('details');box.open=true;box.style.marginTop='10px';box.innerHTML='<summary>Each logo size</summary>';
-sec.querySelectorAll('.plogos img').forEach(function(img){var l=document.createElement('label'),r=document.createElement('input');l.textContent=img.alt;r.type='range';r.min=60;r.max=280;r.value=180;r.style.width='100%';
+sec.querySelectorAll('.plogos img').forEach(function(img){var l=document.createElement('label'),r=document.createElement('input');l.textContent=img.alt;r.type='range';r.min=60;r.max=280;r.value=parseInt(img.style.getPropertyValue('--pl'))||180;r.style.width='100%';
 r.oninput=function(){img.style.setProperty('--pl',r.value+'px');ch['  '+img.alt]=r.value+'px'};l.appendChild(r);box.appendChild(l)});
 d.insertBefore(box,d.querySelector('#pcopy'));
 var out=document.createElement('textarea');out.readOnly=true;out.rows=5;out.style.cssText='width:100%;margin-top:8px;font:11px/1.4 monospace;color:#111;background:#f4eefa;border:1px solid #c58ee6';d.appendChild(out);
