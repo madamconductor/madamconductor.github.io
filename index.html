@@ -239,6 +239,18 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 #ppanel{position:fixed;right:8px;bottom:10px;z-index:99999;width:200px;max-height:92vh!important;max-height:70vh;overflow:auto;background:#fff;color:#111;border:2px solid #c58ee6;border-radius:12px;padding:10px 12px;font:12px/1.4 Poppins,sans-serif}
 #ppanel label{display:block;margin-top:8px}#ppanel input[type=range],#ppanel input[type=text]{width:100%}#ppanel summary{cursor:pointer;font-weight:500}#ppanel button{margin-top:10px;padding:6px 12px}
 </style>
+<style>
+.has-sub{position:relative}
+.subbtn{background:none;border:0;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--white);text-shadow:0 1px 10px rgba(11,9,16,.85);padding:4px 0;line-height:inherit}
+.subbtn:hover,.has-sub.open .subbtn{color:var(--mh,#c58ee6)}
+.subbtn span{font-size:9px;letter-spacing:0}
+.sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:var(--mw,210px);padding:10px 0;background:var(--mbg,#151019);text-align:var(--mal,left);display:none;z-index:20}
+.sub a{display:block;padding:10px 20px;white-space:nowrap;font-size:var(--ms,11px);color:var(--mtx,#ffffff);text-shadow:none}
+.sub a:hover,.sub a:focus-visible{color:var(--mh,#c58ee6)}
+.has-sub.open .sub,.has-sub:focus-within .sub{display:block}
+@media(hover:hover){.has-sub:hover .sub{display:block}}
+@media(max-width:700px){.sub{left:0;transform:none}}
+</style>
 </head>
 <body>
 
@@ -309,11 +321,11 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 <header>
   <nav aria-label="Main">
     <ul>
-      <li><a href="about/">About Me</a></li>
+      <li class="has-sub"><button type="button" class="subbtn" aria-expanded="false">About <span aria-hidden="true">&#9662;</span></button>
+        <div class="sub"><a href="about/">About Me</a><a href="press/index.html">Media &amp; Press</a><a href="gallery/">Gallery</a></div></li>
       <li><a href="performances/">Performances</a></li>
       <li><a href="projects/">Projects</a></li>
       <li><a href="maestera/">Maestera</a></li>
-      <li><a href="gallery/">Gallery</a></li>
       <li><a href="contact/">Contact</a></li>
     </ul>
   </nav>
@@ -484,6 +496,13 @@ d.querySelector('#pcopy').onclick=function(){var b=this;txt();out.focus();out.se
 if(ok){b.textContent='Copied!'}else if(navigator.clipboard){navigator.clipboard.writeText(out.value).then(function(){b.textContent='Copied!'},function(){b.textContent='Copy the text below'})}else{b.textContent='Copy the text below'}};
 setTimeout(function(){sec.scrollIntoView()},600);
 })()}
+</script>
+<script>
+(function(){var li=document.querySelector('.has-sub'),b=li.querySelector('.subbtn');
+function set(o){li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){set(!li.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!li.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});})();
 </script>
 </body>
 </html>
