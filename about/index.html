@@ -78,16 +78,12 @@ nav a:hover,nav a[aria-current]{color:var(--lilac)}
   header{justify-content:center}
 }
 </style><style>
-header{position:sticky;top:0;z-index:30;transition:transform .35s ease}
-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(21,16,25,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .3s}
-header.down::before{opacity:1}
-header.hide{transform:translateY(-100%)}
+header{position:relative;z-index:30}
 .has-sub{position:relative}
 .subbtn{background:none;border:0;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:inherit;padding:4px 0}
 .subbtn:hover,.has-sub.open .subbtn,.has-sub.here .subbtn{color:#c58ee6}
 .subbtn span{font-size:9px;letter-spacing:0}
 .sub{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:210px;padding:10px 0;text-align:center;display:none;z-index:40;color:#fff;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-header.down .sub{background:rgba(21,16,25,.72)}
 .sub a{display:block;padding:10px 20px;white-space:nowrap}
 .sub a:hover,.sub a[aria-current]{color:#c58ee6}
 .has-sub.open .sub,.has-sub:focus-within .sub{display:block}
@@ -198,15 +194,11 @@ header.down .sub{background:rgba(21,16,25,.72)}
 document.addEventListener('click',function(e){var a=e.target.closest('a.frame,a.vid,a.vt');if(!a)return;var m=(a.getAttribute('href')||'').match(/youtu\.be\/([\w-]{6,})/);if(!m)return;e.preventDefault();
 if(getComputedStyle(a).position==='static')a.style.position='relative';var f=document.createElement('iframe');f.className='yt-in';f.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.getAttribute('aria-label')||'Video';f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');a.appendChild(f);a.removeAttribute('href');a.style.cursor='default';},false);})();</script>
 <script>
-(function(){var h=document.querySelector('header'),li=h.querySelector('.has-sub'),b=li.querySelector('.subbtn'),last=scrollY;
+(function(){var h=document.querySelector('header'),li=h.querySelector('.has-sub'),b=li.querySelector('.subbtn');
 function set(o){li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
 b.addEventListener('click',function(){set(!li.classList.contains('open'))});
 document.addEventListener('click',function(e){if(!li.contains(e.target))set(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});
-function sc(){var y=Math.max(0,scrollY);h.classList.toggle('down',y>40);
-if(y<=40){h.classList.remove('hide')}else if(y>last+4){h.classList.add('hide');set(false);if(h.contains(document.activeElement))document.activeElement.blur()}else if(y<last-4){h.classList.remove('hide')}
-if(Math.abs(y-last)>4||y<=40)last=y}
-addEventListener('scroll',sc,{passive:true});h.addEventListener('focusin',function(){h.classList.remove('hide')});sc();})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});})();
 </script>
 <script>if(/githack/.test(location.host))document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!/^(https?:|mailto:|#)/.test(h)&&/\/$/.test(h))a.setAttribute('href',h+'index.html')});</script>
 </body></html>
