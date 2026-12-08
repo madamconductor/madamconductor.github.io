@@ -113,6 +113,17 @@ header{position:relative;z-index:30}
 @media(hover:hover){.has-sub:hover .sub{display:block}}
 @media(max-width:700px){.sub{left:0;transform:none}}
 </style>
+<style>
+/* About links open to the left, inside the menu bar */
+.sub{top:50%;left:auto;right:100%;transform:translateY(-50%);min-width:0;width:max-content;padding:0 18px 0 0;gap:26px;background:none;display:none}
+.sub a{padding:6px 0}
+.has-sub .sub,.has-sub:focus-within .sub,.has-sub:hover .sub{display:none}
+.has-sub.open .sub{display:flex}
+.subbtn span{font-size:13px;margin-right:4px}
+header.below .has-sub,header.below nav,header.below nav ul{position:static}
+header.below .sub{top:auto;bottom:6px;left:0;right:0;width:auto;transform:none;justify-content:center;flex-wrap:wrap;gap:4px 22px;padding:0 12px}
+header.below{padding-bottom:52px}
+</style>
 </head>
 <body>
 <div class="draftbar" role="region" aria-label="Draft tools">
@@ -132,7 +143,7 @@ header{position:relative;z-index:30}
 <header>
   <a class="brand" href="../">Yaashvi Kedia</a>
   <nav aria-label="Main"><ul>
-    <li class="has-sub"><button type="button" class="subbtn" aria-expanded="false">About <span aria-hidden="true">&#9662;</span></button><div class="sub"><a href="../about/">About Me</a><a href="../press/">Media &amp; Press</a><a href="../gallery/">Gallery</a></div></li><li><a href="../performances/" aria-current="page">Performances</a></li><li><a href="../projects/">Projects</a></li><li><a href="../maestera/">Maestera</a></li><li><a href="../contact/">Contact</a></li>
+    <li class="has-sub"><button type="button" class="subbtn" aria-expanded="false"><span aria-hidden="true">&#8249;</span> About</button><div class="sub"><a href="../about/">About Me</a><a href="../press/">Media &amp; Press</a><a href="../gallery/">Gallery</a></div></li><li><a href="../performances/" aria-current="page">Performances</a></li><li><a href="../projects/">Projects</a></li><li><a href="../maestera/">Maestera</a></li><li><a href="../contact/">Contact</a></li>
   </ul></nav>
 </header>
 <main id="top">
@@ -197,11 +208,15 @@ header{position:relative;z-index:30}
 document.addEventListener('click',function(e){var a=e.target.closest('a.frame,a.vid,a.vt');if(!a)return;var m=(a.getAttribute('href')||'').match(/youtu\.be\/([\w-]{6,})/);if(!m)return;e.preventDefault();
 if(getComputedStyle(a).position==='static')a.style.position='relative';var f=document.createElement('iframe');f.className='yt-in';f.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.getAttribute('aria-label')||'Video';f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');a.appendChild(f);a.removeAttribute('href');a.style.cursor='default';},false);})();</script>
 <script>
-(function(){var h=document.querySelector('header'),li=h.querySelector('.has-sub'),b=li.querySelector('.subbtn');
-function set(o){li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
-b.addEventListener('click',function(){set(!li.classList.contains('open'))});
+(function(){var h=document.querySelector('header'),li=h.querySelector('.has-sub'),b=li.querySelector('.subbtn'),s=li.querySelector('.sub'),brand=h.querySelector('.brand'),t=0;
+function set(o){h.classList.remove('below');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
+if(o){var limit=brand?brand.getBoundingClientRect().right+24:12,r=s.getBoundingClientRect(),br=brand&&brand.getBoundingClientRect(),m=li.getBoundingClientRect();
+var sameRow=!br||(br.top<m.bottom&&br.bottom>m.top);if(!sameRow)limit=12;if(r.left<limit)h.classList.add('below')}}
+b.addEventListener('click',function(){if(Date.now()-t<400)return;set(!li.classList.contains('open'))});
+if(matchMedia('(hover:hover)').matches){li.addEventListener('mouseenter',function(){if(!li.classList.contains('open')){t=Date.now();set(true)}});h.addEventListener('mouseleave',function(){set(false)})}
 document.addEventListener('click',function(e){if(!li.contains(e.target))set(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});
+addEventListener('resize',function(){set(false)})})();
 </script>
 <script>if(/githack/.test(location.host))document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!/^(https?:|mailto:|#)/.test(h)&&/\/$/.test(h))a.setAttribute('href',h+'index.html')});</script>
 </body></html>
