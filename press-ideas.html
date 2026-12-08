@@ -13,7 +13,7 @@ h2{font-family:var(--f),serif;font-weight:400;font-size:var(--hs);line-height:1.
 .btn{display:inline-block;margin-top:34px;padding:12px 26px;border:1px solid var(--acc);color:var(--tx);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .names{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px;font-family:var(--f),serif;font-size:calc(var(--hs)*.65);text-align:center}
 .names span{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
-.logo{flex:none;width:var(--ls);height:var(--ls);border:1px dashed var(--acc);border-radius:50%}
+.logo{flex:none;width:var(--ls);height:var(--ls);object-fit:contain}
 .mix{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:56px;align-items:center;text-align:center}
 .mix .names{grid-template-columns:1fr 1fr}.mix .names span{justify-content:flex-start}
 .one figure{display:none}.one figure.on{display:block}
@@ -24,22 +24,20 @@ h2{font-family:var(--f),serif;font-weight:400;font-size:var(--hs);line-height:1.
 figcaption{font-family:var(--f),serif;font-size:20px;margin-top:10px}
 @media(max-width:700px){.names,.mix .names{grid-template-columns:1fr}.mix{grid-template-columns:1fr}}
 </style></head><body>
-<div class="bar"><button data-i="1">1. Outlet names</button><button data-i="2">2. Names + one card</button>
+<div class="bar"><button data-i="1">1. Outlet names</button>
 <label>Background <input type="color" data-v="--bg" value="#efe9f5"></label><label>Text <input type="color" data-v="--tx" value="#17121d"></label><label>Accent <input type="color" data-v="--acc" value="#5a2d91"></label>
-<label>Heading size <input type="range" min="24" max="70" value="42" data-v="--hs" data-u="px"></label><label>Logo size <input type="range" min="24" max="80" value="40" data-v="--ls" data-u="px"></label><label>Card <select id="card"><option value="0">The Asian Voice</option><option value="1">Times Now</option><option value="2">The CSR Journal</option><option value="3">Home Grown Voices</option></select></label><label>Spacing <input type="range" min="20" max="160" value="70" data-v="--pad" data-u="px"></label>
+<label>Heading size <input type="range" min="24" max="70" value="42" data-v="--hs" data-u="px"></label><label>Logo size <input type="range" min="24" max="80" value="40" data-v="--ls" data-u="px"></label><label>Spacing <input type="range" min="20" max="160" value="70" data-v="--pad" data-u="px"></label>
 <label>Position <select data-v="--al"><option>left</option><option>center</option><option>right</option></select></label>
 <label>Font <select data-v="--f"><option value='"Cormorant Garamond"'>Cormorant Garamond</option><option value='"Times New Roman"'>Times New Roman</option><option value="Poppins">Poppins</option></select></label>
 <label>Button words <input id="words" value="All press coverage"></label><button id="copy">Copy my choice</button></div>
-<section id="i1"><p class="eb">In the press</p><div class="names"><span><i class="logo"></i>The Asian Voice</span><span><i class="logo"></i>Times Now</span><span><i class="logo"></i>The CSR Journal</span><span><i class="logo"></i>Home Grown Voices</span><span><i class="logo"></i>NRI Focus</span><span><i class="logo"></i>The Bharat Post</span><span><i class="logo"></i>Impaktors</span><span><i class="logo"></i>Indianow</span></div><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section><section id="i2"><p class="eb">In the press</p><div class="mix"><div class="one"><figure data-c="0"><div class="fr"><img src="https://editions.abplgroup.com/books/Diwali-Magazine-2026/files/large/db7fc141d41825dd7205f6136a075157.webp" alt=""></div><figcaption>The Asian Voice</figcaption></figure><figure data-c="1"><div class="fr"><iframe src="https://www.instagram.com/p/DgfkDL7FPJG/embed/"></iframe></div><figcaption>Times Now</figcaption></figure><figure data-c="2"><div class="fr"><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7534496801530277888?collapsed=1"></iframe></div><figcaption>The CSR Journal</figcaption></figure><figure data-c="3"><div class="fr"><iframe src="https://www.instagram.com/reel/DgrXXfsshpT/embed/"></iframe></div><figcaption>Home Grown Voices</figcaption></figure></div><div class="names"><span><i class="logo"></i>The Asian Voice</span><span><i class="logo"></i>Times Now</span><span><i class="logo"></i>The CSR Journal</span><span><i class="logo"></i>Home Grown Voices</span><span><i class="logo"></i>NRI Focus</span><span><i class="logo"></i>The Bharat Post</span><span><i class="logo"></i>Impaktors</span><span><i class="logo"></i>Indianow</span></div></div><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section>
+<section id="i1"><p class="eb">In the press</p><div class="names"><span><img class="logo" src="logos/the-asian-voice.png" alt="">The Asian Voice</span><span><img class="logo" src="logos/times-now.png" alt="">Times Now</span><span><img class="logo" src="logos/the-csr-journal.png" alt="">The CSR Journal</span><span><img class="logo" src="logos/home-grown-voices.png" alt="">Home Grown Voices</span><span><img class="logo" src="logos/nri-focus.png" alt="">NRI Focus</span><span><img class="logo" src="logos/the-bharat-post.png" alt="">The Bharat Post</span><span><img class="logo" src="logos/impaktors.png" alt="">Impaktors</span><span><img class="logo" src="logos/indianow.png" alt="">Indianow</span></div><a class="btn" href="press/index.html"><span class="lbl">All press coverage</span> &rarr;</a></section>
 <script>
-var cur=1,ch={},pick=document.getElementById('card');
-function card(){document.querySelectorAll('[data-c]').forEach(function(f){f.classList.toggle('on',f.dataset.c==pick.value)});fit()}
-pick.onchange=card;
+var cur=1,ch={};
 function show(i){cur=i;document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id=='i'+i)});document.querySelectorAll('[data-i]').forEach(function(b){b.classList.toggle('on',b.dataset.i==i)});fit()}
 function fit(){document.querySelectorAll('.on .fr iframe').forEach(function(f){var p=f.parentNode,s=p.clientWidth/326;f.style.transform='scale('+s+')';f.style.height=p.clientHeight/s+'px'})}
 document.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){show(b.dataset.i)}});
 document.querySelectorAll('[data-v]').forEach(function(c){c.oninput=function(){var v=c.value+(c.dataset.u||'');document.documentElement.style.setProperty(c.dataset.v,v);ch[c.dataset.v.slice(2)]=v}});
 var w=document.getElementById('words');w.oninput=function(){document.querySelectorAll('.lbl').forEach(function(l){l.textContent=w.value})};
-document.getElementById('copy').onclick=function(){var t='Homepage press idea '+cur+(cur==2?', card '+pick.options[pick.selectedIndex].text:'')+'. Button words: '+w.value+'. Changes: '+(Object.keys(ch).map(function(k){return k+' '+ch[k]}).join(', ')||'none');var b=this;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!'},function(){prompt('Copy this',t)})};
-addEventListener('resize',fit);show(1);card();
+document.getElementById('copy').onclick=function(){var t='Homepage press idea '+cur+'. Button words: '+w.value+'. Changes: '+(Object.keys(ch).map(function(k){return k+' '+ch[k]}).join(', ')||'none');var b=this;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!'},function(){prompt('Copy this',t)})};
+addEventListener('resize',fit);show(1);
 </script></body></html>
