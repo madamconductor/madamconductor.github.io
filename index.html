@@ -236,8 +236,6 @@ h1,.roles{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.55)}
 .pmore a{display:inline-block;padding:var(--bpad,10px) calc(var(--bpad,10px)*2);border:1px solid var(--section-acc);color:var(--section-tx);text-decoration:none;font-size:var(--bs,14px);font-weight:500;letter-spacing:var(--bls,.32em);text-transform:uppercase;transition:background .25s,color .25s}
 .pmore a:hover,.pmore a:focus-visible{background:#151019;border-color:#151019;color:var(--section-bg)}
 @media(max-width:700px){.plogos{grid-template-columns:1fr 1fr}}
-#ppanel{position:fixed;right:8px;bottom:10px;z-index:99999;width:200px;max-height:92vh!important;max-height:70vh;overflow:auto;background:#fff;color:#111;border:2px solid #c58ee6;border-radius:12px;padding:10px 12px;font:12px/1.4 Poppins,sans-serif}
-#ppanel label{display:block;margin-top:8px}#ppanel input[type=range],#ppanel input[type=text]{width:100%}#ppanel summary{cursor:pointer;font-weight:500}#ppanel button{margin-top:10px;padding:6px 12px}
 </style>
 <style>
 .has-sub{position:relative}
@@ -333,7 +331,7 @@ header.below{padding-bottom:52px}
   <nav aria-label="Main">
     <ul>
       <li class="has-sub"><button type="button" class="subbtn" aria-expanded="false"><span aria-hidden="true">&#8249;</span> About</button>
-        <div class="sub"><a href="about/">About Me</a><a href="press/index.html">Media &amp; Press</a><a href="gallery/">Gallery</a></div></li>
+        <div class="sub"><a href="about/">About Me</a><a href="press/">Media &amp; Press</a><a href="gallery/">Gallery</a></div></li>
       <li><a href="performances/">Performances</a></li>
       <li><a href="projects/">Projects</a></li>
       <li><a href="maestera/">Maestera</a></li>
@@ -358,7 +356,7 @@ header.below{padding-bottom:52px}
     <div class="inner">
       <div class="phead">
         <p class="eyebrow">In the press</p>
-        <p class="pmore"><a href="press/index.html"><span>All press coverage</span> &rarr;</a></p>
+        <p class="pmore"><a href="press/"><span>All press coverage</span> &rarr;</a></p>
       </div>
       <ul class="plogos"><li><img src="logos/the-asian-voice.png" alt="The Asian Voice" loading="lazy"></li><li><img src="logos/times-now.png" alt="Times Now" loading="lazy" style="--pl:168px"></li><li><img src="logos/the-csr-journal.png" alt="The CSR Journal" loading="lazy" style="--pl:206px"></li><li><img src="logos/home-grown-voices.png" alt="Home Grown Voices" loading="lazy"></li><li><img src="logos/nri-focus.png" alt="NRI Focus" loading="lazy" style="--pl:202px"></li><li><img src="logos/the-bharat-post.png" alt="The Bharat Post" loading="lazy"></li><li><img src="logos/impaktors.png" alt="Impaktors" loading="lazy"></li><li><img src="logos/indianow.png" alt="Indianow" loading="lazy"></li></ul>
     </div>
@@ -491,24 +489,6 @@ header.below{padding-bottom:52px}
 document.addEventListener('click',function(e){var a=e.target.closest('a.frame,a.vid,a.vt');if(!a)return;var m=(a.getAttribute('href')||'').match(/youtu\.be\/([\w-]{6,})/);if(!m)return;e.preventDefault();
 if(getComputedStyle(a).position==='static')a.style.position='relative';var f=document.createElement('iframe');f.className='yt-in';f.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.getAttribute('aria-label')||'Video';f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');a.appendChild(f);a.removeAttribute('href');a.style.cursor='default';},false);})();</script>
 <script>
-if(location.hash==='#adjust'){(function(){
-var sec=document.querySelector('section.article'),d=document.createElement('details');d.id='ppanel';d.open=true;
-d.innerHTML='<summary>Press section</summary><label>Button place <select data-v="--bp"><option value="space-between">right edge</option><option value="flex-start">next to title</option></select></label><label>"In the press" size<input type="range" min="10" max="40" step="0.5" value="17.5" data-v="--ts" data-u="px"></label><label>Button text size<input type="range" min="10" max="24" step="0.5" value="14" data-v="--bs" data-u="px"></label><label>Letter width<input type="range" min="0" max="0.6" step="0.01" value="0.32" data-v="--bls" data-u="em"></label><label>Box size<input type="range" min="6" max="26" value="10" data-v="--bpad" data-u="px"></label><label>Space below title<input type="range" min="20" max="140" value="64" data-v="--hb" data-u="px"></label><button id="pcopy">Copy my choices</button>';
-document.body.appendChild(d);var ch={};
-d.querySelectorAll('[data-v]').forEach(function(c){c.oninput=function(){var k=c.dataset.v,v=c.value+(c.dataset.u||'');sec.style.setProperty(k,v);ch[k.slice(2)]=v}});
-var box=document.createElement('details');box.open=true;box.style.marginTop='10px';box.innerHTML='<summary>Each logo size</summary>';
-sec.querySelectorAll('.plogos img').forEach(function(img){var l=document.createElement('label'),r=document.createElement('input');l.textContent=img.alt;r.type='range';r.min=60;r.max=280;r.value=parseInt(img.style.getPropertyValue('--pl'))||180;r.style.width='100%';
-r.oninput=function(){img.style.setProperty('--pl',r.value+'px');ch['  '+img.alt]=r.value+'px'};l.appendChild(r);box.appendChild(l)});
-d.insertBefore(box,d.querySelector('#pcopy'));
-var out=document.createElement('textarea');out.readOnly=true;out.rows=5;out.style.cssText='width:100%;margin-top:8px;font:11px/1.4 monospace;color:#111;background:#f4eefa;border:1px solid #c58ee6';d.appendChild(out);
-function txt(){out.value='Homepage press section: '+(Object.keys(ch).map(function(k){return k.trim()+' '+ch[k]}).join(', ')||'keep as is')}
-txt();d.addEventListener('input',txt);d.addEventListener('change',txt);out.onclick=function(){out.select()};
-d.querySelector('#pcopy').onclick=function(){var b=this;txt();out.focus();out.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
-if(ok){b.textContent='Copied!'}else if(navigator.clipboard){navigator.clipboard.writeText(out.value).then(function(){b.textContent='Copied!'},function(){b.textContent='Copy the text below'})}else{b.textContent='Copy the text below'}};
-setTimeout(function(){sec.scrollIntoView()},600);
-})()}
-</script>
-<script>
 (function(){var h=document.querySelector('header'),li=h.querySelector('.has-sub'),b=li.querySelector('.subbtn'),s=li.querySelector('.sub'),brand=h.querySelector('.brand'),t=0;
 function set(o){h.classList.remove('below');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
 if(o){var limit=brand?brand.getBoundingClientRect().right+24:12,r=s.getBoundingClientRect(),br=brand&&brand.getBoundingClientRect(),m=li.getBoundingClientRect();
@@ -519,6 +499,5 @@ document.addEventListener('click',function(e){if(!li.contains(e.target))set(fals
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.blur()}});
 addEventListener('resize',function(){set(false)})})();
 </script>
-<script>if(/githack/.test(location.host))document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!/^(https?:|mailto:|#)/.test(h)&&/\/$/.test(h))a.setAttribute('href',h+'index.html')});</script>
 </body>
 </html>
